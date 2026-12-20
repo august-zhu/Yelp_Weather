@@ -39,20 +39,20 @@ Each CSV keeps the source NetCDF filename with the extension changed from `.nc` 
 
 ## Climate projections, 2015–2100
 
-**████░░░░░░░░░░░░░░░░ 596 / 2,580 CSVs (23.1%)**
+**████░░░░░░░░░░░░░░░░ 639 / 2,580 CSVs (24.8%)**
 
 The three scenarios use the same 10 models, ensemble members, 98 grid points and CSV format as the historical extraction. Each scenario covers 86 years per model. The source is NASA NEX-GDDP-CMIP6 v2.0. Each file preserves its source calendar and leaves missing temperatures blank.
 
 ### Processing log
 
-Started 2026-12-20 04:52 UTC. Latest validated batch 2026-12-20 05:48 UTC.
+Started 2026-12-20 04:52 UTC. Latest validated batch 2026-12-20 05:53 UTC.
 
 | Scenario | CSVs | Rows | Blank tas | 366-day files |
 |---|---:|---:|---:|---:|
-| ssp126 | 596 | 21,327,054 | 217,623 | 83 |
+| ssp126 | 639 | 22,866,144 | 233,328 | 93 |
 | ssp245 | 0 | 0 | 0 | 0 |
 | ssp585 | 0 | 0 | 0 | 0 |
-| Total | 596 | 21,327,054 | 217,623 | 83 |
+| Total | 639 | 22,866,144 | 233,328 | 93 |
 
 | Model | SSP126 files | SSP245 files | SSP585 files |
 |---|---:|---:|---:|
@@ -63,8 +63,8 @@ Started 2026-12-20 04:52 UTC. Latest validated batch 2026-12-20 05:48 UTC.
 | GFDL-ESM4 | 86 | 0 | 0 |
 | IPSL-CM6A-LR | 0 | 0 | 0 |
 | MIROC6 | 86 | 0 | 0 |
-| MPI-ESM1-2-HR | 0 | 0 | 0 |
-| MRI-ESM2-0 | 80 | 0 | 0 |
+| MPI-ESM1-2-HR | 37 | 0 | 0 |
+| MRI-ESM2-0 | 86 | 0 | 0 |
 | NorESM2-MM | 0 | 0 | 0 |
 
 Each batch checks the NetCDF coordinates and dates, compares extracted temperatures with the CSV, and checks every grid point and date in the output. The [Results folder](Results/) holds both historical and projected series.
