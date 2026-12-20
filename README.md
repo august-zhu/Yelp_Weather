@@ -4,6 +4,8 @@ Daily near-surface air temperatures from [NASA NEX-GDDP-CMIP6 v2.0](https://regi
 
 ## 1. Extraction process
 
+All the Python codes are stored in the [Scripts](Scripts/) folder.
+
 **1. Download the NetCDF file**
 
 For example, for ACCESS-CM2, SSP126, 2015, I downloaded:
@@ -75,7 +77,7 @@ Each CSV keeps the source NetCDF filename with the extension changed from `.nc` 
 - **Spatial matching.** Each business was matched to the nearest grid center on the 0.25° grid. Businesses sharing a grid point share one daily series. All files use the same 98 coordinate pairs.
 - **Missing temperatures.** Two Tampa-area businesses map to (28.375, −82.875). Every model has missing temperatures there throughout the period. All 40,168 blanks occur at this point. The extraction kept those rows without filling values or moving the businesses to a neighboring point.
 - **Calendars.** Each file preserves the source dates. Four models use 365-day calendars. The other six include February 29 in 2004, 2008, and 2012. A 365-day file contains 35,770 rows and a 366-day file contains 35,868. Join models by date and coordinates to keep dates aligned after February.
-- **Verification.** The extraction checks covered grid coordinates, daily dates, and missing values. All 110 CSVs on GitHub matched the local files at [commit 2a75f79](https://github.com/august-zhu/Yelp_Weather/commit/2a75f79).
+- **Verification.** The extraction checks covered grid coordinates, daily dates, and missing values. All 110 CSVs on GitHub matched the local files.
 
 ## 3. Climate projections, 2015–2100
 
