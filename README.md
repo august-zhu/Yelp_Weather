@@ -1,1 +1,38 @@
 # Yelp_Weather
+
+Daily near-surface air temperatures from [NASA NEX-GDDP-CMIP6 v2.0](https://registry.opendata.aws/nex-gddp-cmip6/) cover **98 grid points** associated with [144,763 Yelp businesses](Data/yelp_business_filtered.csv) across 10 U.S. metro areas. The temperatures come from historical climate model simulations.
+
+## Historical extraction, 2004–2014
+
+[Results](Results/) contains **110 CSV files** covering 10 models and 11 years per model. Each row represents one grid point on one model date. The full set contains **3,936,464 rows**, including 40,168 rows with missing temperatures.
+
+| Model | Ensemble member | Grid label | February 29 in leap years |
+|---|---|---|---|
+| ACCESS-CM2 | r1i1p1f1 | gn | Yes |
+| CanESM5 | r1i1p1f1 | gn | No |
+| CESM2 | r4i1p1f1 | gn | No |
+| EC-Earth3 | r1i1p1f1 | gr | Yes |
+| GFDL-ESM4 | r1i1p1f1 | gr1 | No |
+| IPSL-CM6A-LR | r1i1p1f1 | gr | Yes |
+| MIROC6 | r1i1p1f1 | gn | Yes |
+| MPI-ESM1-2-HR | r1i1p1f1 | gn | Yes |
+| MRI-ESM2-0 | r1i1p1f1 | gn | Yes |
+| NorESM2-MM | r1i1p1f1 | gn | No |
+
+## CSV format
+
+Each CSV keeps the source NetCDF filename with the extension changed from `.nc` to `.csv`. The [2004 ACCESS-CM2 file](Results/tas_day_ACCESS-CM2_historical_r1i1p1f1_gn_2004_v2.0.csv) illustrates the naming convention. When combining files, retain the model and ensemble member from each filename.
+
+| Column | Meaning |
+|---|---|
+| `lat` | Grid center latitude in decimal degrees north |
+| `lon` | Grid center longitude in decimal degrees east, negative west of Greenwich |
+| `date` | Model calendar date in YYYY-MM-DD format |
+| `tas` | Daily near-surface air temperature in kelvin (K), blank when missing |
+
+## Processing decisions and validation
+
+- **Spatial matching.** Each business was matched to the nearest grid center on the 0.25° grid. Businesses sharing a grid point share one daily series. All files use the same 98 coordinate pairs.
+- **Missing temperatures.** Two Tampa-area businesses map to (28.375, −82.875). Every model has missing temperatures there throughout the period. All 40,168 blanks occur at this point. The extraction kept those rows without filling values or moving the businesses to a neighboring point.
+- **Calendars.** Each file preserves the source dates. Four models use 365-day calendars. The other six include February 29 in 2004, 2008, and 2012. A 365-day file contains 35,770 rows and a 366-day file contains 35,868. Join models by date and coordinates to keep dates aligned after February.
+- **Verification.** The extraction checks covered grid coordinates, daily dates, and missing values. All 110 CSVs on GitHub matched the local files at [commit 2a75f79](https://github.com/august-zhu/Yelp_Weather/commit/2a75f79).
