@@ -36,3 +36,35 @@ Each CSV keeps the source NetCDF filename with the extension changed from `.nc` 
 - **Missing temperatures.** Two Tampa-area businesses map to (28.375, −82.875). Every model has missing temperatures there throughout the period. All 40,168 blanks occur at this point. The extraction kept those rows without filling values or moving the businesses to a neighboring point.
 - **Calendars.** Each file preserves the source dates. Four models use 365-day calendars. The other six include February 29 in 2004, 2008, and 2012. A 365-day file contains 35,770 rows and a 366-day file contains 35,868. Join models by date and coordinates to keep dates aligned after February.
 - **Verification.** The extraction checks covered grid coordinates, daily dates, and missing values. All 110 CSVs on GitHub matched the local files at [commit 2a75f79](https://github.com/august-zhu/Yelp_Weather/commit/2a75f79).
+
+## Climate projections, 2015–2100
+
+**░░░░░░░░░░░░░░░░░░░░ 3 / 2,580 CSVs (0.1%)**
+
+The three scenarios use the same 10 models, ensemble members, 98 grid points and CSV format as the historical extraction. Each scenario covers 86 years per model. The source is NASA NEX-GDDP-CMIP6 v2.0. Each file preserves its source calendar and leaves missing temperatures blank.
+
+### Processing log
+
+Started 2026-12-20 04:52 UTC. Latest validated batch 2026-12-20 04:53 UTC.
+
+| Scenario | CSVs | Rows | Blank tas | 366-day files |
+|---|---:|---:|---:|---:|
+| ssp126 | 3 | 107,310 | 1,095 | 0 |
+| ssp245 | 0 | 0 | 0 | 0 |
+| ssp585 | 0 | 0 | 0 | 0 |
+| Total | 3 | 107,310 | 1,095 | 0 |
+
+| Model | SSP126 files | SSP245 files | SSP585 files |
+|---|---:|---:|---:|
+| ACCESS-CM2 | 0 | 0 | 0 |
+| CESM2 | 0 | 0 | 0 |
+| CanESM5 | 0 | 0 | 0 |
+| EC-Earth3 | 3 | 0 | 0 |
+| GFDL-ESM4 | 0 | 0 | 0 |
+| IPSL-CM6A-LR | 0 | 0 | 0 |
+| MIROC6 | 0 | 0 | 0 |
+| MPI-ESM1-2-HR | 0 | 0 | 0 |
+| MRI-ESM2-0 | 0 | 0 | 0 |
+| NorESM2-MM | 0 | 0 | 0 |
+
+Each batch checks the NetCDF coordinates and dates, compares extracted temperatures with the CSV, and checks every grid point and date in the output. The [Results folder](Results/) holds both historical and projected series.
