@@ -1,6 +1,6 @@
 # Yelp_Weather
 
-Daily near-surface air temperatures from [NASA NEX-GDDP-CMIP6 v2.0](https://registry.opendata.aws/nex-gddp-cmip6/) cover [**98 grid points**](https://github.com/august-zhu/Yelp_Weather/blob/main/Scripts/grid_points.csv) associated with [144,763 Yelp businesses](Data/yelp_business_filtered.csv) across 10 U.S. metro areas. The temperature files could be obtained from [https://ds.nccs.nasa.gov/thredds/catalog/AMES/NEX/GDDP-CMIP6/catalog.html](https://ds.nccs.nasa.gov/thredds/catalog/AMES/NEX/GDDP-CMIP6/catalog.html) (or the NASA archive on AWS).
+Daily near-surface air temperatures from [NASA NEX-GDDP-CMIP6 v2.0](https://registry.opendata.aws/nex-gddp-cmip6/) cover **98 grid points** ([CSV file](Scripts/grid_points.csv)) associated with [144,763 Yelp businesses](Data/yelp_business_filtered.csv) across 10 U.S. metro areas. The temperature files could be obtained from [https://ds.nccs.nasa.gov/thredds/catalog/AMES/NEX/GDDP-CMIP6/catalog.html](https://ds.nccs.nasa.gov/thredds/catalog/AMES/NEX/GDDP-CMIP6/catalog.html) (or the NASA archive on AWS).
 
 ## 1. Extraction process
 
